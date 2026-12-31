@@ -101,4 +101,33 @@ NOMS = {l.split("|")[0].strip(): l.split("|")[1].strip() for l in """
 4079|Siège 2 x 2
 25214|Tube coudé 2 x 2 à trou en croix
 33291|Plaque ronde 1 x 1 à pétales
+5924|Brique 2 x 2 x 1 en quart de rond, dos courbe
+4032b|Plaque ronde 2 x 2 à trou en croix
+4032a|Plaque ronde 2 x 2 à trou en croix
+60474|Plaque ronde 4 x 4 à trou
+85984|Pente douce 1 x 2 x 2/3
+54200|Pente douce 1 x 1 x 2/3
+4287a|Pente inversée 33 3 x 1
+3665b|Pente inversée 45 2 x 1
+47905|Brique 1 x 1 à tenons sur deux côtés opposés
+32952|Brique 1 x 1 x 1 2/3 à tenons sur un côté
+90195|Panneau 1 x 2 x 2 à fenêtre en arc
+90398|Statuette
+43723a|Aile 2 x 3 gauche
+43722a|Aile 2 x 3 droite
+41770a|Aile 2 x 4 gauche
+41769a|Aile 2 x 4 droite
+35787|Tuile 2 x 2 en triangle
+18646|Plaque 3 x 6 en demi-lune
+3957a|Antenne, 4 tenons de haut
+98100|Cône tronqué 2 x 2
+77845|Plaque 1 x 4 à bouts ronds
+77850|Plaque 1 x 3 à bouts ronds
+91405|Plaque 16 x 16
+69984|Plaque hexagonale 6 x 6 à six branches
+92084|Chouette
+92947|Brique ronde 2 x 2 striée
+11609|Plaque ronde 1 x 1 en étoile
+18674|Plaque ronde 2 x 2 à un tenon central
+11212|Plaque 3 x 3
 """.strip().splitlines()}

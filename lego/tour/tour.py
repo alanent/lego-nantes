@@ -219,7 +219,7 @@ def tambour(m):
     m.etape()
     for a in PP:
         with ici(m, a): pan(m, "85984", CREME, 2, 45, R=COU); pan(m, "87079", CREME, 2, 47.5)
-    m.etape("Les panneaux mauves : lisses en bas, tuiles rayées crème en haut.")
+    m.etape("Les panneaux mauves : lisses en bas, rayons clairs en haut.")
     for a in GP:
         with ici(m, a):
             if a: pan(m, "26603", MAUVE, 1, 40, R=COU); pan(m, "63864", MAUVE, 1, 45, R=COU)

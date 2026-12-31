@@ -2,15 +2,23 @@
 
 Des monuments et des machines de Nantes à construire en vraies pièces LEGO®.
 
-**Projet en cours.** Les notices de montage, les listes de pièces et les fichiers 3D arriveront ici dès que chaque modèle sera terminé. Pour l'instant, le dépôt contient le code qui dessine et contrôle les modèles.
+**Projet en cours.** La tour LU est prête : [notice de montage](notices/tour-lu-notice.pdf), [liste des pièces](inventaires/tour-lu-pieces.csv) et [fichier 3D](3d/tour-lu.ldr). Ceux de l'éléphant et de la grue arriveront ici dès que chaque modèle sera terminé.
 
 ![Le Grand Éléphant](images/elephant.png)
 
 | Modèle | État | Pièces | Ce qui bouge |
 |---|---|---|---|
-| **Le Grand Éléphant** des Machines de l'île | complet, visage en cours de retouche ; notice à venir | environ 3 700 | les quatre pattes marchent quand il roule ; tête, trompe, mâchoire, oreilles, queue, train avant |
-| **La tour LU** | en construction | à venir | le dôme se retire |
+| **Le Grand Éléphant** des Machines de l'île | tête et trompe en cours de retouche ; notice à venir | environ 3 700 | les quatre pattes marchent quand il roule ; tête, trompe, mâchoire, oreilles, queue, train avant |
+| **La tour LU** | terminée : [notice](notices/tour-lu-notice.pdf), 36 pages, 101 étapes | 1 008 | rien, mais les étages se séparent |
 | **La grue Titan jaune** | en conception | à venir | roulement, orientation, chariot, levage |
+
+## La tour LU
+
+<img src="images/tour.png" alt="La tour LU" width="360">
+
+44 centimètres de haut avec son socle, à l'échelle 1/100 environ. Les proportions suivent le relevé laser de l'IGN, et le décor suit des photos. L'arrière, que ces photos ne montrent pas, répète les côtés.
+
+Avant de tout acheter, montez une étoile du fût avec ses douze planches : d'après le calcul, leurs coins se gênent de 0,4 millimètre. Le jeu des vraies pièces devrait l'absorber, mais c'est le point à vérifier.
 
 ## À savoir avant d'acheter des pièces
 
