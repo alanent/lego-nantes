@@ -10,7 +10,8 @@ Des monuments et des machines de Nantes à construire en vraies pièces LEGO®.
 |---|---|---|---|
 | **Le Grand Éléphant** des Machines de l'île | tête et trompe en cours de retouche ; notice à venir | environ 3 700 | les quatre pattes marchent quand il roule ; tête, trompe, mâchoire, oreilles, queue, train avant |
 | **La tour LU** | terminée : [notice](notices/tour-lu-notice.pdf), 36 pages, 101 étapes | 1 008 | rien, mais les étages se séparent |
-| **La grue Titan jaune** | en conception | à venir | roulement, orientation, chariot, levage |
+| **La grue Titan jaune** | en construction : [premier aperçu](#la-grue-titan-en-construction) | à venir | roulement, orientation, chariot, levage |
+| **Le héron mécanique**, en deux tailles | à l'étude | environ 500, puis 5 000 à 10 000 | battement des ailes, cou, tête |
 
 ## La tour LU
 
@@ -19,6 +20,12 @@ Des monuments et des machines de Nantes à construire en vraies pièces LEGO®.
 44 centimètres de haut avec son socle, à l'échelle 1/100 environ. Les proportions suivent le relevé laser de l'IGN, et le décor suit des photos. L'arrière, que ces photos ne montrent pas, répète les côtés.
 
 Avant de tout acheter, montez une étoile du fût avec ses douze planches : d'après le calcul, leurs coins se gênent de 0,4 millimètre. Le jeu des vraies pièces devrait l'absorber, mais c'est le point à vérifier.
+
+## La grue Titan, en construction
+
+![Premier aperçu de la grue Titan](images/grue-apercu.png)
+
+Premier aperçu du 31 décembre 2026 : la partie qui tourne, avec la flèche, le contrepoids, la salle des machines, la cabine et le chariot. Il manque les jambes, les rails, les ficelles et le crochet. Les contrôles d'ensemble restent à faire : ne commandez pas encore de pièces d'après cette image.
 
 ## À savoir avant d'acheter des pièces
 

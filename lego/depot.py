@@ -15,7 +15,7 @@ def depot():
     for g in CODE: [pose(f, "lego/" + os.path.relpath(f, L)) for f in glob.glob(os.path.join(L, g)) if not os.path.basename(f).startswith(".")]
     for f in ("README.md", "LICENSE", "SOURCES.md", "requirements.txt"): pose(os.path.join(L, f), f)
     open(os.path.join(S, ".gitignore"), "w").write("__pycache__/\n.DS_Store\n.venv/\ndata/\nout/\n")
-    for f, d in (("elephant.png", "images/elephant.png"), ("tour.png", "images/tour.png"), ("marche-elephant.gif", "images/marche.gif")):
+    for f, d in (("elephant.png", "images/elephant.png"), ("tour.png", "images/tour.png"), ("grue-apercu.png", "images/grue-apercu.png"), ("marche-elephant.gif", "images/marche.gif")):
         if os.path.exists(os.path.join(O, f)): pose(os.path.join(O, f), d)
     for m, e in (("notices", "*-notice.pdf"), ("inventaires", "*.csv"), ("3d", "*.ldr")): [pose(f, f"{m}/{os.path.basename(f)}") for f in glob.glob(os.path.join(O, e))]
     F = [f for f in glob.glob(S + "/**/*", recursive=True) if os.path.isfile(f)]; mal = [f for f in F if f.endswith((".py", ".md", ".txt", ".csv", ".ldr")) and INTERDIT.search(open(f, encoding="utf8").read()) and not f.endswith("depot.py")]
