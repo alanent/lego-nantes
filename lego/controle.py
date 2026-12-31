@@ -134,7 +134,7 @@ def liaisons(E, couples=None):
                     tn.append((a, b))
                 else:
                     q = np.arange(1., L, 2.); fr = np.array([_anneau(o, s, a1 + d * x, d, 7.2).mean() for x in q]); ok = fr > (.3 if E.P[j].p in PETITS else .7)
-                    if ok.sum() * 2 < 7: continue
+                    if ok.sum() * 2 < 5: continue                                    # les pièces d'un demi-tenon n'offrent que 5 à 7 LDU de prise
                     c = a1 + d * q[ok].mean(); u = N[:3, :3] @ np.array([0, 1., 0]) if abs(np.dot(unit(b - a), [0, 1, 0])) < .5 else N[:3, :3] @ np.array([1., 0, 0]); u = unit(u - d * (u @ d)); w = np.cross(d, u); cr = 0; al = 0
                     for x in q[ok]:
                         z = np.array([lit(s, o, (a1 + d * x + 5. * (math.cos(t) * u + math.sin(t) * w))[None])[0] for t in np.arange(8) * math.pi / 4]); cr += (z[1::2] < .4).all(); al += (z[::2] > -.3).all()

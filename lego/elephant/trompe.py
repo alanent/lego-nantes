@@ -9,14 +9,14 @@ from coeur import R_xz, roue_a
 N, PAS = 11, 2.                                                          # nombre de vertèbres, distance entre deux articulations
 RACINE = np.array([34., 0, 25.])                                         # première articulation
 CAP0 = math.degrees(math.atan2(3, 4))                                    # pente du socle (triangle 3-4-5), comptée vers l'avant depuis la verticale
-A_BAS, A_HAUT, EXPO = -4.6, 11., 2.5                                     # angle de la première articulation, trompe pendante puis levée ; loi du paramètre courbe
+A_BAS, A_HAUT, EXPO = -2.5, 12., 4.                                      # angle de la première articulation, trompe pendante puis levée ; loi du paramètre courbe. Plus bas que -2,5, les doigts toucheraient le sol quand la tête se baisse
 OUVERT = 20.                                                             # ouverture du doigt mobile de la pince
 X, Y, Z = np.eye(3)
-BOIS, BORD, BRAS = "beige_fonce", "brun_rouge", "beige"           # planches, bords des anneaux, bras des petits anneaux
+BOIS, BORD, BRAS = "beige_fonce", "brun_rouge", "beige"                  # planches, bords des anneaux, bras des petits anneaux
 
 
 def suivant(a, i):
-    """Angle (degrés) de l'articulation i + 1 quand l'articulation i est pliée de a : quadrilatère de côtés 1, 2, 1 et racine de 2."""
+    """Angle (degrés) de l'articulation i + 1 quand l'articulation i est pliée de a. La biellette (racine de 2) croise le maillon i (2) et tient un bras de 1 à chaque bout. Point mort à -11,8 degrés, hors de la course."""
     c, s = math.cos(math.radians(a)), math.sin(math.radians(a)); x, z = (-s, 2 - c) if i % 2 else (c, 2 - s); n = math.hypot(x, z); q, w = math.degrees(math.atan2(z, x)), math.degrees(math.acos((n * n - 1) / (2 * n))); return q - w if i % 2 else q + w - 90
 
 
@@ -34,15 +34,13 @@ P_BAS = lambda k: (0, -3) if k % 2 == 0 else (1, -2)                     # pivot
 Q_HAUT = lambda k: (1, 0) if k % 2 == 0 else (0, 1)                      # pivot (u, v) de la biellette du dessus
 
 
-rotation_y = lambda deg: T4(R_xz(deg))
-
-
 def tourne(zl, haut):
     """Orientation d'une pièce dont le z LDraw pointe vers zl et le dessus vers haut."""
     return np.stack([np.cross(zl, haut), zl, haut], 1)
 
 
 class Trompe:
+    """Pose les pièces d'une vertèbre dans le repère de son maillon, pour une posture donnée."""
     def __init__(self, m, courbe): self.m = m; self.a1, self.cap, self.J = posture(courbe)
     def ici(self, k, v=0.): return self.m.dans(T4(R_xz(self.cap[k]), self.J[k]) @ T4(None, (0, 0, v)))
     def point(self, k, q): return self.J[k] + R_xz(self.cap[k]) @ np.array([q[0], 0, q[1]])
@@ -64,10 +62,9 @@ class Trompe:
             m.pose("32140", "noir", (0, .5 * s, -3 if s > 0 else 1), np.stack([X, s * Z, -s * Y], 1), "maillon")
             if k == 1: m.fine(3, (0, -1.25, 0), "-z", "y", "noir", "clavette"); m.pose("32002", "gris_fonce", (0, -1, -1), base(-Y, Z)); m.axe(4, (0, -1.5, -2), "y", "noir", "articulation")
             else:
-                with m.dans(rotation_y(self.cap[k - 1] - self.cap[k])): m.bague((0, 1.25 * s, 0), "y", True, "noir")
+                with m.dans(T4(R_xz(self.cap[k - 1] - self.cap[k]))): m.bague((0, 1.25 * s, 0), "y", True, "noir")      # elle tourne avec l'axe de la vertèbre du dessus
                 m.axe(n, (0, -n / 2, -2), "y", "noir", "articulation")
                 if k < 11: m.fine(2, (0, 1.25 * s, -2), "z", "y", "noir", "clavette"); m.pion("ap", (0, s, -1), s * Y, "noir")
-
 
     # --- habillage : chaque anneau est serré sur l'axe du bas de sa vertèbre
     def bloc(self, p, c, u, y, zl=Y, v=0.):
@@ -84,6 +81,7 @@ class Trompe:
                 if k < 4: self.bloc("87087", BOIS, 1.7, y, -s * Y); self.bloc("87087", BOIS, -.7, y, -s * Y)
                 else: self.bloc("3005", BOIS, 1.7, y); [self.bloc("3024", BOIS, u, y) for u in (-.7, -1.1)]
             self.bloc("78329", BORD, -1.9 if k < 4 else -1.5, 0, Z); self.bloc("78329", BORD, 2.1, 0, Z)
+            if k < 4: m.etape()
             if k < 6: self.bloc("3623", BORD, 2.5, 0, Z); [self.bloc("11477", BOIS, 2.1, 1.5 * s, -s * Y) for s in (1, -1)]; self.bloc("3070b", BOIS, 2.9, 0)
             else: self.bloc("63864", BOIS, 2.5, 0, Z); [self.bloc("3070b", BOIS, 2.5, 2 * s) for s in (1, -1)]
             if k < 4: [m.pose(p, BOIS, (u, 2.9 * s, 0), np.stack([X, np.cross(s * Y, X), s * Y], 1), "planche du côté") for s in (1, -1) for p, u in (("3069b", .7), ("3070b", -1.2))]
@@ -110,19 +108,21 @@ class Trompe:
 
 
 def socle(m, t):
-    """Socle entre les deux poutres de la tête, roue de 24 dents sur la première articulation, vis sans fin et bouton."""
-    m.sous("trompe_socle", "Socle de la trompe et bouton d'enroulement")
-    m.fine(7, (31, 1.25, 23), "z", "y", "noir", "montant"); m.poutre(5, (31, .5, 23), "z", "y"); m.pose("32526", "noir", (35, -.5, 27), np.stack([-Z, -X, Y], 1), "équerre"); [m.pion("3", (31, 0, z)) for z in (25, 26)]
-    m.poutre(7, (31, .5, 29), R_xz(CAP0) @ -Z, "y", "noir", "jambe de force"); m.pose("32002", "gris_fonce", (31, 1, 29), base(Y, Z)); m.fine(5, (31, -1.25, 27), "x", "y", "noir", "traverse"); m.etape()
+    """Socle glissé entre les deux poutres de la tête : montant de trois couches, jambe de force inclinée (triangle 3-4-5) et traverse de la vis."""
+    m.sous("trompe_socle", "Socle de la trompe et bouton d'enroulement"); m.note("Le socle se monte à part, sur la table. Il doit rester mince : trois tenons, pour passer entre les deux poutres de la tête.")
+    m.poutre(5, (31, .5, 23), "z", "y", "noir", "montant"); m.pose("32526", "noir", (35, -.5, 27), np.stack([-Z, -X, Y], 1), "équerre"); m.pion("3", (31, 0, 26)); m.axe(3, (31, -1.5, 25), "y", "noir")
+    m.poutre(7, (31, .5, 29), R_xz(CAP0) @ -Z, "y", "noir", "jambe de force"); m.fine(5, (31, 1.25, 25), "z", "y", "noir", "montant"); m.axe(2, (31, -.5, 29), "y", "noir"); m.fine(5, (31, -1.25, 27), "x", "y", "noir", "traverse")
+    m.etape("La première vertèbre et la roue tournent d'un bloc : l'axe gris traverse la poutre mince noire par ses trous en croix.")
     with t.ici(1): m.axe(5, (0, 1.5, 0), "-y", "gris", "axe d'enroulement"); m.bague((0, 1.25, 0), "y", True, "gris_fonce")
 
 
 def commande(m, t):
-    """Roue, palier, vis et bouton, montés après le premier maillon."""
+    """Roue de 24 dents, palier, vis sans fin et bouton, montés après le premier maillon."""
+    m.etape()
     with t.ici(1): roue_a(m, "3648b", (0, -2, 0), 0., "y", "gris_fonce", "roue de la trompe")
-    m.pose("60484", "noir", (34, -3, 25), np.stack([X, Z, -Y], 1), "palier"); [m.pose("27940", "gris_fonce", (x, -2, 27), base(Y, Z), "palier de la vis") for x in (32, 35)]; m.bague((32, -2.75, 27), "y", True, "gris_fonce"); m.etape()
-    v = vis(t.cap[1]); w = lambda p, c, x, n: m.pose(p, c, (x, -2, 27), rot("x", v) @ np.stack([Y, X, -Z], 1), n)
-    m.pose("32073", "gris", (34, -2, 27), rot("x", v) @ np.stack([X, Y, Z], 1), "axe de la vis"); w("4716", "gris", 33.5, "vis sans fin"); w("69778", "noir", 36, "bouton"); m.etape()
+    m.pose("60484", "noir", (34, -3, 25), np.stack([X, Z, -Y], 1), "palier"); [m.pose("27940", "gris_fonce", (x, -2, 27), base(Y, Z), "palier de la vis") for x in (32, 35)]; m.bague((32, -3, 27))
+    m.etape("Tournez la vis en la glissant : son filet doit tomber entre deux dents de la roue. Le bouton noir reste à portée de main sous le front ; un tour suffit pour lever toute la trompe, et elle reste où on la laisse.")
+    v = vis(t.cap[1]); T = rot("x", v); m.pose("32073", "gris", (34, -2, 27), T, "axe de la vis"); [m.pose(p, c, (x, -2, 27), T @ np.stack([Y, X, -Z], 1), n) for p, c, x, n in (("4716", "gris", 33.5, "vis sans fin"), ("69778", "noir", 36, "bouton"))]
 
 
 def vis(cap):
@@ -130,14 +130,16 @@ def vis(cap):
     return (230 + 24 * cap) % 360
 
 
+NOTES = {2: "Chaque vertèbre se glisse sur l'axe de la précédente, une fois à droite, une fois à gauche. La biellette en équerre saute une vertèbre : elle tourne librement sur ses deux pivots.", 4: "À partir d'ici le montage se répète. Vérifiez à chaque vertèbre que la chaîne se plie sans forcer quand on tourne le bouton."}
+
+
 def trompe(phi=0., courbe=.35, **p):
-    """phi ne sert pas : la trompe ne suit pas le pas. courbe : 0 pendante, 1 levée et enroulée vers l'avant."""
-    m = Modele("trompe"); t = Trompe(m, courbe); socle(m, t); t.maillon(1); m.etape(); commande(m, t)
+    """phi ne sert pas : la trompe ne suit pas le pas. courbe : 0 pendante, 1 levée et enroulée vers l'avant ; toute valeur entre les deux est exacte."""
+    m = Modele("trompe"); t = Trompe(m, courbe); socle(m, t); t.maillon(1); commande(m, t)
     m.sous("trompe_chaine", "Chaîne des onze vertèbres", sur="trompe_socle")
-    for k in range(2, N + 1): t.maillon(k); t.biellette(k - 1); m.etape()
-    m.sous("trompe_anneaux", "Onze anneaux de bois et la pince", sur="trompe_chaine")
-    for k in range(1, N): (t.anneau_large if k < 9 else t.anneau_etroit)(k); m.etape()
-    t.pince(); m.sous("trompe_eau", "Jet d'eau (facultatif)", sur="trompe_anneaux"); t.jet(); m.sous("trompe_fixation", "Fixation de la trompe sur la tête", sur=("tete_charpente", "trompe_anneaux"))
-    m.bague((31, -.5, 23))
-    for z in (23, 27): m.axe(5, (31, -2.5, z), "y", "gris")
-    return m
+    for k in range(2, N + 1): m.etape(NOTES.get(k)); t.maillon(k); t.biellette(k - 1)
+    m.sous("trompe_anneaux", "Onze anneaux de bois et la pince", sur="trompe_chaine"); m.note("Les anneaux s'enfilent de chaque côté sur les axes qui dépassent, puis se ferment par une plaque devant et une derrière. Le premier n'a pas de brique percée du côté de la roue dentée.")
+    for k in range(1, N): (t.anneau_large if k < 9 else t.anneau_etroit)(k); m.etape("Les deux doigts de la pince : l'un est fixe, l'autre s'ouvre à la main." if k == N - 1 else None)
+    t.pince(); m.sous("trompe_eau", "Jet d'eau (facultatif)", sur="trompe_anneaux"); t.jet()
+    m.sous("trompe_fixation", "Fixation de la trompe sur la tête", sur=("tete_charpente", "trompe_anneaux")); m.note("Glissez le socle entre les deux poutres de la tête, puis poussez les deux axes gris de part en part. Les trois bagues s'enfilent au passage de l'axe du bas : elles calent le socle entre les poutres.")
+    m.bague((31, -.5, 23)); [m.bague((31, y, 23), "y", True, "noir") for y in (-1.25, 1.25)]; [m.axe(5, (31, -2.5, z), "y", "gris") for z in (23, 27)]; return m

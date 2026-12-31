@@ -77,19 +77,19 @@ class Cote:
 def cou(m, h):
     """Partie fixe : cadre boulonné au caisson, bras du pivot, roue de 40 dents et vis sans fin."""
     m.sous("cou", "Cou et commande du hochement", sur=["engrenages", "chassis"]); K = [Cote(m, s) for s in (1, -1)]
-    m.etape("Enfiler le cadre sur les pions du caisson, puis le serrer avec quatre pions de plus.")
-    m.pose("39794", "noir", (25, 0, 29), TR, "cadre du cou")
+    a, _ = roue_cou(h); psi = a - math.degrees(math.atan2(.5, 1.5)); u = rot("y", -psi) @ dire("x")
+    m.etape("Sur la table : enfiler la vis sans fin et la bague sur l'axe à butée, butée en bas, entrer le tout dans le cadre, puis remonter l'axe par le trou du haut.")
+    m.pose("39794", "noir", (25, 0, 29), TR, "cadre du cou"); v = vis(psi); m.pose("32905", "gris", (25, 0, 31.4), np.stack([rot("z", v) @ dire("x"), dire("-z"), rot("z", v) @ dire("y")], 1), "vis sans fin"); m.roue("3713", (25, 0, 33), "z", v, "gris"); m.axe(8, (25, 0, 38), "-z", "gris_fonce", "axe de la vis", arret=True, phase=-v)
+    m.etape("Palier du haut, puis le bouton : il se tourne du bout des doigts, à la nuque.")
+    [m.pion("2", (25, s * 2, 34.5), "z") for s in (1, -1)]; m.poutre(5, (25, -2, 35), "y", "z", "noir", "palier haut de la vis"); m.roue("10928", (25, 0, 36.5), "z", v, "gris_fonce", "bouton du hochement")
+    m.etape("Pousser le cadre sur les pions du caisson, puis le serrer avec quatre pions de plus.")
     for k in K: [k.pion("2", (24.5, 3, z), "x") for z in (28, 30)]
     m.etape("Les quatre bras : les deux du bas portent le pivot de la tête, les deux du haut la grande roue.")
     for k in K:
         for y, z, b in ((4, 27, "bras du pivot"), (2, 31, "bras de la roue")): [k.pion("2", (25, (y + 3) / 2, q)) for q in (z - 2, z)]; k.pose("32526", "noir", (29, y, z), "-z", "-x", b)
     m.etape("Glisser l'axe de 5 à travers les bras en enfilant au passage la roue de 40 dents entre deux bagues.")
-    a, _ = roue_cou(h); psi = a - math.degrees(math.atan2(.5, 1.5)); u = rot("y", -psi) @ dire("x"); roue_a(m, "3649", CT, psi, "y", "gris", "roue du hochement"); m.axe(5, CT - [0, 2.5, 0], "y", "gris", phase=-psi)
+    roue_a(m, "3649", CT, psi, "y", "gris", "roue du hochement"); m.axe(5, CT - [0, 2.5, 0], "y", "gris", phase=-psi)
     for s in (1, -1): m.pose("3713", "gris", CT + [0, s, 0], np.stack([u, dire("y"), np.cross(u, dire("y"))], 1))
-    m.etape("La vis sans fin et sa bague se posent dans le cadre, l'axe à butée les traverse par le bas.")
-    v = vis(psi); m.pose("32905", "gris", (25, 0, 31.4), np.stack([rot("z", v) @ dire("x"), dire("-z"), rot("z", v) @ dire("y")], 1), "vis sans fin"); m.bague((25, 0, 33), "z"); m.axe(8, (25, 0, 38), "-z", "gris_fonce", "axe de la vis", arret=True, phase=-v)
-    m.etape("Palier du haut, puis le bouton : il se tourne du bout des doigts, à la nuque.")
-    [m.pion("2", (25, s * 2, 34.5), "z") for s in (1, -1)]; m.poutre(5, (25, -2, 35), "y", "z", "noir", "palier haut de la vis"); m.roue("10928", (25, 0, 36.5), "z", v, "gris_fonce", "bouton du hochement"); m.etape()
 
 
 def pivots(m, phi, h):
@@ -102,16 +102,15 @@ def pivots(m, phi, h):
 
 def charpente(m, k, phi, h):
     """Un côté de ce qui hoche : poutre qui porte la trompe, cadre de joue, paliers de l'oreille."""
-    m.etape(f"Côté {'gauche' if k.s > 0 else 'droit'} : la poutre de 11 portera la trompe ; quatre pions longs la serrent au cadre de joue.")
-    k.poutre(11, (31, 2, 23), "z", "y", "noir", "poutre de la trompe"); [k.pion("3", (31, 3, z)) for z in (25, 29)]; [k.pion("2", (31, 2.5, z)) for z in (26, 28, 30)]
-    k.pose("32526", "noir", (27, 3, 27), "-z", "x", "bras de la tête"); k.poutre(3, (31, 3, 28), "z", "y"); k.pose("64179", "noir", (33, 4, 26), "x", "z", "cadre de joue")
+    m.etape(f"Côté {'gauche' if k.s > 0 else 'droit'} : la poutre de 11 portera la trompe ; trois pions longs, deux courts et un pion à axe la serrent au cadre de joue et à l'équerre qui attend le crâne.")
+    k.poutre(11, (31, 2, 23), "z", "y", "noir", "poutre de la trompe"); [k.pion("3", (31, 3, z)) for z in (25, 29, 31)]; [k.pion("2", (31, 2.5, z)) for z in (26, 30)]; k.pion("ap", (31, 2.5, 28))
+    k.pose("32526", "noir", (27, 3, 27), "-z", "x", "bras de la tête"); k.pose("32140", "noir", (31, 3, 28), "x", "z", "attache du crâne"); k.pose("64179", "noir", (33, 4, 26), "x", "z", "cadre de joue")
     m.etape("Les paliers de l'arbre à manivelle.")
     for z in (24, 25): k.dresse("32557", "gris", (29, 3, z), "y", "x", "palier de l'arbre")
     for x in (29, 30): k.pion("3", (x, 4, 25)); k.pion("2", (x, 3.5, 24)); k.poutre(2, (x, 4, 24), "z", "y", "noir")
-    m.etape("Trois poutres de côté : elles tiennent la joue et la charnière de l'oreille.")
+    m.etape("Trois poutres de côté : elles tiennent la joue et les deux paliers de l'oreille.")
     [k.pion("2", (35, 4.5, z)) for z in (25, 27, 29)]; k.poutre(9, (27, 5, 27), "x", "y", "noir"); [k.poutre(7, (29, 5, z), "x", "y", "noir") for z in (25, 29)]
-    k.dresse("32557", "gris", (31, 3, 31), "y", "x"); k.pion("3", (31, 3, 31)); [k.pion("2", (30, y, 31.5), "z") for y in (2.5, 3.5)]; k.poutre(5, (30, 2.5, 32), "y", "z", "noir", "palier haut de l'oreille")
-    for z in (27, 29): k.pion("2a1p", (29, 6, z), "y", "noir"); k.dresse("6536", "gris", (29, 6.5, z), "y", "-x")
+    for z in (27, 29): k.pion("2a1p", (29, 6, z), "y", "noir"); k.dresse("6536", "gris", (29, 6.5, z), "y", "-x", "palier de l'oreille")
 
 
 def commande(m, k, phi, h):
@@ -130,16 +129,18 @@ def bielles(m, h):
 
 
 def crane(m, k):
-    """Un côté du haut du crâne : arcade ronde, puis une bosse du front au-dessus, posées sur un mur percé."""
+    """Un côté du bas du crâne : un mur percé boulonné à la charpente."""
     k.cale("3894", BOIS, (30, 3.5, 30.3), "y"); k.pion("2", (32, 3.5, 31)); [k.pion("2", (x, 4.5, 31)) for x in (33, 35)]; k.poutre(5, (31, 5, 31), "x", "y", "beige")
 
 
 def dessus(m, k):
-    k.cale("3003", NOUGAT, (31, 3.5, 31.5)); k.cale("3003", BOIS, (31, 3.5, 32.7)); k.rond("88293", BOIS, (33, 2.5, 31.5), ("x", "y"), nom="arcade"); [k.cale("33243", c, (33, y, 31.5)) for y, c in ((1.5, BOIS), (.5, NOUGAT))]
+    """Un côté : arcade ronde au-dessus de l'œil, et la tempe qui ferme la mécanique jusqu'à l'oreille."""
+    k.cale("3002", BOIS, (28, 3.5, 31.5), "y"); k.cale("3002", NOUGAT, (28, 3.5, 32.7), "y"); k.cale("3003", NOUGAT, (31, 3.5, 31.5)); k.cale("3003", BOIS, (31, 3.5, 32.7)); k.rond("88293", BOIS, (33, 2.5, 31.5), ("x", "y"), nom="arcade"); [k.cale("33243", c, (33, y, 31.5)) for y, c in ((1.5, BOIS), (.5, NOUGAT))]
 
 
 def bosse(m, k):
-    k.cale("3039", BOIS, (32, 2.5, 33.9)); k.cale("3039", NOUGAT, (32, .5, 33.9)); k.cale("3069b", BOIS, (31, 4.5, 33.9), "y"); k.cale("3020", BOIS, (28, .5, 35.1)); k.rond("88293", BOIS, (30, 1.5, 35.1), ("x", "y"), nom="bosse du front"); k.cale("33243", NOUGAT, (30, .5, 35.1))
+    """Une des deux bosses du front."""
+    k.cale("63864", BOIS, (28, 4.5, 33.9), "y"); k.cale("3039", BOIS, (32, 2.5, 33.9)); k.cale("3039", NOUGAT, (32, .5, 33.9)); k.cale("3069b", BOIS, (31, 4.5, 33.9), "y"); k.cale("3020", BOIS, (28, .5, 35.1)); k.rond("88293", BOIS, (30, 1.5, 35.1), ("x", "y"), nom="bosse du front"); k.cale("33243", NOUGAT, (30, .5, 35.1))
     [k.cale("3023", BOIS, (29, .5, z)) for z in (35.5, 35.9)]; k.rond("5906", BOIS, (28, 2.5, 35.5), ("-x", "y")); [k.cale("5907", c, (28, y, 35.5), "-x") for y, c in ((.5, NOUGAT), (1.5, BOIS))]; k.cale("1126", BOIS, (30, .5, 37.5), "x")
 
 
@@ -164,7 +165,7 @@ def joue(m, k):
     m.etape("L'œil, les paupières et l'arcade.")
     c("15573", "noir", 32.5, 5.9, 29.5, n="fond de l'œil"); k.dresse("85861", "or_perle", (33.5, 6.7, 30), "x", "y", "iris"); c("54200", BOIS, 31.5, 5.9, 29.5, "x"); c("54200", BOIS, 34.5, 5.9, 29.5, "-x")
     c("93273", OMBRE, 31.5, 5.9, 30.5, "x", "paupière du haut"); c("93273", OMBRE, 31.5, 5.9, 28.5, "x", "paupière du bas"); c("3710", FENTE, 32.5, 5.9, 31.5); c("93273", BOIS, 32.5, 6.3, 31.5, "x", "arcade"); c("3070b", BOIS, 31.5, 5.9, 31.5)
-    for z in (28.5, 29.5, 30.5): c("3070b", BOIS, 35.5, 5.9, z)
+    for z in (28.5, 29.5, 30.5): c("3070b", NOUGAT if z == 30.5 else BOIS, 35.5, 5.9, z)
     m.etape("Les rides sous l'œil et la lèvre du haut.")
     c("2412b", NOUGAT, 31.5, 5.9, 27.5, n="rides"); c("2412b", BOIS, 33.5, 5.9, 27.5, n="rides"); c("3070b", BOIS, 35.5, 5.9, 27.5); c("3024", BOIS, 32.5, 5.9, 26.5); c("11477", NOUGAT, 31.5, 5.9, 26.5, "-x"); c("50950", BOIS, 33.5, 5.9, 26.5, "x")
     c("3766", BOIS, 32.5, 5.9, 22.5); c("2431", NOUGAT, 31.5, 5.9, 22.5, "x"); c("3020", BOIS, 32.5, 6.3, 23.5)
@@ -215,9 +216,9 @@ def pavillon(m, k):
     m.etape("Le fond de l'oreille, en brun foncé.")
     c("3035", 308, -.5, 8, .5, 29.5); c("3035", 308, .5, 4, .5, 21.5, "x"); c("3795", 308, 4.5, 2, .5, 23.5, "x"); [c("3020", 308, u, 2, .5, 17.5, "x") for u in (.5, 2.5)]; c("3020", 308, 7.5, 2, .5, 28.5, "x"); [c("3021", 308, u, 2, .5, 33.5, "x") for u in (2.5, 4.5)]
     for n, u, z in ((4, 6.5, 25.5), (2, 4.5, 21.5), (2, -.5, 27.5), (3, -.5, 23.5), (2, -.5, 20.5), (2, .5, 33.5), (3, 1.5, 33.5), (3, 6.5, 33.5), (2, 7.5, 33.5)): debout(n, u, z)
-    c("3666", 308, 3.5, 1, .1, 17.5, "x"); [c("3020", 308, u, 2, .1, 31.5, "x") for u in (2.5, 5.5)]; c("3023", 308, -.5, 2, .1, 20.5)
+    c("3666", 308, 3.5, 1, .1, 17.5, "x"); [c("3020", 308, u, 2, .1, 31.5, "x") for u in (2.5, 5.5)]; c("3623", 308, -.5, 3, .1, 20.5)
     for i, (t, u, z, w) in enumerate(ECAILLES):
-        if i in (0, 5): m.etape("Les écailles se posent du haut vers le bas ; la rangée de tenons du haut de chacune dessine les rivets." if i == 0 else None)
+        if i in (0, 5): m.etape("Les écailles se posent du haut vers le bas ; la rangée de tenons du haut de chacune dessine les rivets." if i == 0 else "Les cinq dernières écailles ; celles du bord avant laissent deux passages pour les axes de la trompe.")
         t = TEINTES[t]; haut = z + 4 > 36; g, r = u + (haut and u < 1), w - haut; c({4: "3710", 3: "3623", 2: "3023"}[r], t, g, r, .9, z + 3)
         g = u + (u < 0 and z + 2.5 in TROUS); r = w - (g > u); c({4: "2431", 3: "63864", 2: "3069b", 1: "3070b"}[r], t, g, r, .9, z + 2)
         if w == 4: k.rond("27925", t, (-u - 1.5, .9, z), ("x", "-z"), "y"); k.rond("27925", t, (-u - 3.5, .9, z), ("-x", "-z"), "y")
@@ -236,17 +237,17 @@ def tete(phi=0., hoche=0., gueule=0., **p):
     with m.dans(M):
         [commande(m, k, phi, hoche) for k in K]; m.etape("Les deux bielles rouges relient la grande roue aux poutres de la trompe : la tête tient maintenant toute seule."); bielles(m, hoche)
         m.sous("tete_crane", "Crâne", sur=["tete_charpente", "cou"]); m.etape("Un mur percé de chaque côté, puis le linteau qui relie les deux moitiés de la tête."); [crane(m, k) for k in K]; milieu(m, 0)
-        m.etape("Les arcades."); [dessus(m, k) for k in K]; m.etape("Trois couches de plaques croisées passent au-dessus de la mécanique."); milieu(m, 1); m.etape("Les deux bosses du front, avec leur creux."); milieu(m, 2); [bosse(m, k) for k in K]
+        m.etape("Les arcades et les tempes."); [dessus(m, k) for k in K]; m.etape("Trois couches de plaques croisées passent au-dessus de la mécanique."); milieu(m, 1); m.etape("Les deux bosses du front, avec leur creux."); milieu(m, 2); [bosse(m, k) for k in K]
         for k in K: m.sous("joue_" + "dg"[k.s > 0], "Joue " + ("gauche" if k.s > 0 else "droite"), sur=["tete_crane", "tete_charpente"]); m.etape("Quatre blocs et un axe : c'est là que s'emboîtera la défense."); racine(m, k); joue(m, k)
-        m.sous("machoire", "Mâchoire", sur=["tete_charpente", "tete_crane"]); m.etape("Deux charnières sous les cadres de joue ; les pions bruns sont à friction.")
-        for k in K: [k.pion("2", (x, 4, 22.5), "z") for x in (32, 33)]; k.dresse("42003", "gris", (32, 4, 22), "y", "-x", "charnière de la mâchoire"); k.pion("ap", (31, 4.5, 22), "-y")
+        m.sous("machoire", "Mâchoire", sur=["tete_charpente", "tete_crane"]); m.etape("Deux charnières sous les cadres de joue ; les deux pions bleus frottent et la tiennent ouverte ou fermée.")
+        for k in K: [k.pion("2", (x, 4, 22.5), "z") for x in (32, 33)]; k.dresse("42003", "noir", (32, 4, 22), "y", "-x", "charnière de la mâchoire"); k.pion("ap", (31, 4.5, 22), "-y")
         with m.dans(T4(None, V3(31, 0, 22)) @ T4(rot("y", gueule)) @ T4(None, V3(-31, 0, -22))):
             m.etape("La mâchoire en U, qui s'ouvre et se ferme à la main."); [machoire(m, k) for k in K]; c = K[0].cale; c("3795", BOIS, (28, -4.5, 18.9), "x"); c("3021", BOIS, (28, 1.5, 18.9), "x"); c("3021", BOIS, (28, -4.5, 18.5), "x"); c("3795", BOIS, (28, -1.5, 18.5), "x")
-        for k in K: m.sous("defense_" + "dg"[k.s > 0], "Défense " + ("gauche" if k.s > 0 else "droite"), sur=["joue_" + "dg"[k.s > 0]]); defense(m, k)
+        for k in K: m.sous("defense_" + "dg"[k.s > 0], "Défense " + ("gauche" if k.s > 0 else "droite"), sur=["joue_" + "dg"[k.s > 0]]); m.etape("Le coude s'emboîte sur l'axe qui dépasse sous la joue ; chaque pièce suivante s'enfile sur un axe de 2, la pointe tournée vers le haut."); defense(m, k)
         for k in K:
             m.sous("oreille_" + "dg"[k.s > 0], "Oreille " + ("gauche" if k.s > 0 else "droite"), sur=["tete_charpente", "tete_crane"])
             with m.dans(T4(None, V3(30, k.s * 6.5, 0)) @ T4(rot("z", -k.s * oreille(phi, hoche, k.s)))): pavillon(m, k)
-            m.etape("Glisser l'axe de 12 par le haut à travers les gonds, les paliers et le levier, puis une bague à chaque bout."); e = V3(30, k.s * 6.5, 0); m.axe(12, e + [0, 0, 21.5], "z", "noir", "charnière"); m.bague(e + [0, 0, 22], "z"); m.bague(e + [0, 0, 32.97], "z")
+            m.etape("Glisser l'axe de 12 par le haut à travers les deux gonds, les deux paliers et le levier, puis une bague dessus et une bague dessous. Pour enfiler plus tard les axes de la trompe par le côté, tourner la manivelle jusqu'à ce que les deux oreilles se referment."); e = V3(30, k.s * 6.5, 0); m.axe(12, e + [0, 0, 21.5], "z", "noir", "charnière"); [m.bague(e + [0, 0, z], "z") for z in (22, 32)]
     return m
 
 

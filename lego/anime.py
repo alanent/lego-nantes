@@ -7,7 +7,7 @@ from rendu import Tampon, Vue
 
 def _image(a):
     quoi, k, n, az, el, cadre, d = a; from assemble import MODULES, construit
-    phi = 360 * k / n; pose = {} if quoi == "coeur" else dict(hoche=2 + 4 * math.sin(math.radians(phi)), courbe=.35 + .2 * math.sin(math.radians(phi + 60)), gueule=.5 + .5 * math.sin(math.radians(phi)))
+    phi = 360 * k / n; pose = {} if quoi == "coeur" else dict(hoche=2 + 4 * math.sin(math.radians(phi)), courbe=.35 + .2 * math.sin(math.radians(phi + 60)), gueule=5 + 5 * math.sin(math.radians(phi)))
     m = construit(("coeur",) if quoi == "coeur" else MODULES, phi, **pose); v = Vue(az, el, 960, 720, 2); v.k, v.c = cadre; Tampon(v).ajoute(m.P).image(ombre=.35).save(f"{d}/{k:03d}.png")
 
 

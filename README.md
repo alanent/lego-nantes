@@ -8,7 +8,7 @@ Des monuments et des machines de Nantes à construire en vraies pièces LEGO®.
 
 | Modèle | État | Pièces | Ce qui bouge |
 |---|---|---|---|
-| **Le Grand Éléphant** des Machines de l'île | mécanisme, corps et pattes finis ; tête et trompe en cours | environ 3 700 | les quatre pattes marchent quand il roule ; tête, trompe, mâchoire, oreilles, queue, train avant |
+| **Le Grand Éléphant** des Machines de l'île | complet, visage en cours de retouche ; notice à venir | environ 3 700 | les quatre pattes marchent quand il roule ; tête, trompe, mâchoire, oreilles, queue, train avant |
 | **La tour LU** | en construction | à venir | le dôme se retire |
 | **La grue Titan jaune** | en conception | à venir | roulement, orientation, chariot, levage |
 
@@ -28,7 +28,7 @@ Ils ne disent rien de l'usure, des frottements ni de la solidité sous charge. S
 
 Le vrai avance sur des roues, et un automate place ses pattes à l'aide de vérins. Le modèle fait la même chose avec des engrenages : la roue arrière gauche entraîne un arbre, qui entraîne dix grandes roues dentées, qui lèvent et avancent les pattes dans l'ordre. On le pousse, ou on tourne la manivelle à l'arrière, et il marche. Un petit levier rouge débraye les roues pour le faire marcher sur place.
 
-![Le mécanisme de la marche](images/marche.gif)
+![L'éléphant en marche](images/marche.gif)
 
 ## Refaire les calculs
 
