@@ -90,6 +90,15 @@ class Tampon:
             if P.get(q.c, P[16])[2] < 255: self.tr.append((i, q, None if D is None else D[n])); continue
             self._une(self.Z, self.I, self.N, i, q, None if D is None else D[n], trait)
         return self
+    def ficelles(self, cordes, c=72, gros=.13):
+        """Ficelles : suites de points en tenons, dessinées comme des rubans ronds cachés par les pièces placées devant."""
+        i = len(self.C); self.C.append(c); self.num.append(0); r = max(1., gros * self.v.k * self.v.sur / 2); n = int(math.ceil(r)); D = [(u, v) for u in range(-n, n + 1) for v in range(-n, n + 1) if u * u + v * v <= r * r + .3]; h, w = self.Z.shape
+        for P in cordes:
+            Y = self.v.proj(np.asarray(P, float))
+            for a, b in zip(Y[:-1], Y[1:]):
+                T = np.linspace(0, 1, int(np.abs((b - a)[:2]).max() * 1.5) + 2)[:, None]; X = a + (b - a) * T; x, y = np.round(X[:, 0]).astype(int), np.round(X[:, 1]).astype(int)
+                for u, v in D: p, q = x + u, y + v; g = (p >= 0) & (p < w) & (q >= 0) & (q < h); p, q, z = p[g], q[g], X[g, 2] + gros; g = z > self.Z[q, p]; p, q = p[g], q[g]; self.Z[q, p] = z[g]; self.I[q, p] = i; self.N[q, p] = (u / (r + 1), -v / (r + 1), 1.)
+        return self
     def _une(self, Z, I, N, i, q, D, trait):
         d = piece(q.p); M = q.M if D is None else D @ q.M; X = d["T"] @ M[:3, :3].T + M[:3, 3]; n = normales(q.p) @ (M[:3, :3].T * U) @ self.v.R.T; _tri(Z, I, N, self.v.proj(X).astype(float), n.astype(float), i); r = max(1, .5 * self.v.sur * trait); S = d["A"] @ M[:3, :3].T + M[:3, 3]
         _trait(self.Zl, self.L, self.v.proj(S).astype(float), .03, r, i)
@@ -121,8 +130,8 @@ class Tampon:
         return Image.fromarray(im)
 
 
-def image(poses, az=-35, el=25, larg=1200, haut=900, sur=2, k=None, D=None, **o):
-    v = Vue(az, el, larg, haut, sur).cadre(poses, D, k); return Tampon(v).ajoute(poses, D).image(**o)
+def image(poses, az=-35, el=25, larg=1200, haut=900, sur=2, k=None, D=None, cordes=(), **o):
+    v = Vue(az, el, larg, haut, sur).cadre(poses, D, k); t = Tampon(v).ajoute(poses, D); return (t.ficelles(cordes) if cordes else t).image(**o)
 
 
 def planche(poses, f, vues=((-35, 25), (0, 0), (-90, 0), (0, 89)), larg=700, haut=600, **o):

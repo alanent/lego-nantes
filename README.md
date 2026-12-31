@@ -2,7 +2,12 @@
 
 Des monuments et des machines de Nantes à construire en vraies pièces LEGO®.
 
-**Projet en cours.** La tour LU est prête : [notice de montage](notices/tour-lu-notice.pdf), [liste des pièces](inventaires/tour-lu-pieces.csv) et [fichier 3D](3d/tour-lu.ldr). Ceux de l'éléphant et de la grue arriveront ici dès que chaque modèle sera terminé.
+**Projet en cours.** Deux modèles sont prêts :
+
+- la tour LU : [notice de montage](notices/tour-lu-notice.pdf), [liste des pièces](inventaires/tour-lu-pieces.csv), [fichier 3D](3d/tour-lu.ldr) ;
+- la grue Titan jaune : [notice de montage](notices/grue-titan-notice.pdf), [liste des pièces](inventaires/grue-titan-pieces.csv), [fichier 3D](3d/grue-titan.ldr).
+
+L'éléphant et les hérons arriveront ici dès qu'ils seront terminés.
 
 ![Le Grand Éléphant](images/elephant.png)
 
@@ -10,7 +15,7 @@ Des monuments et des machines de Nantes à construire en vraies pièces LEGO®.
 |---|---|---|---|
 | **Le Grand Éléphant** des Machines de l'île | tête et trompe en cours de retouche ; notice à venir | environ 3 700 | les quatre pattes marchent quand il roule ; tête, trompe, mâchoire, oreilles, queue, train avant |
 | **La tour LU** | terminée : [notice](notices/tour-lu-notice.pdf), 36 pages, 101 étapes | 1 008 | rien, mais les étages se séparent |
-| **La grue Titan jaune** | en construction : [aperçu](#la-grue-titan-en-construction) | environ 2 500 | roulement, orientation, chariot, levage |
+| **La grue Titan jaune** | terminée : [notice](notices/grue-titan-notice.pdf), 102 pages, 294 étapes | 2 507 | roulement, orientation, chariot, levage |
 | **Le héron mécanique**, en deux tailles | à l'étude | environ 500, puis 5 000 à 10 000 | battement des ailes, cou, tête |
 
 ## La tour LU
@@ -21,13 +26,19 @@ Des monuments et des machines de Nantes à construire en vraies pièces LEGO®.
 
 Avant de tout acheter, montez une étoile du fût avec ses douze planches : d'après le calcul, leurs coins se gênent de 0,4 millimètre. Le jeu des vraies pièces devrait l'absorber, mais c'est le point à vérifier.
 
-## La grue Titan, en construction
+## La grue Titan jaune
 
-![Aperçu de la grue Titan](images/grue-apercu.png)
+![La grue Titan jaune](images/grue.png)
 
-Aperçu du 31 décembre 2026 : environ 2 500 pièces, 73 centimètres de haut et presque un mètre de long. Elle roule sur ses rails, tourne sur son mât, avance son chariot et lève son crochet, avec de vraies ficelles. À côté, un morceau de coque de navire à soulever.
+![La grue fait un tour complet](images/grue-tourne.gif)
 
-Les contrôles d'ensemble restent à faire : ne commandez pas encore de pièces d'après cette image.
+73 centimètres de haut et presque un mètre de long, à l'échelle 1/62 environ, d'après des photos et le relevé laser de l'IGN. Elle roule sur ses rails, tourne sur son mât, avance son chariot et lève son crochet. À côté, un morceau de coque de navire à soulever.
+
+- **Trois ficelles** sont à prévoir en plus des pièces : 2,20 m, 0,85 m et 1,40 m, plus deux élingues de 25 cm. La notice explique comment les poser.
+- **Douze briques lestées** équilibrent le pied et l'arrière de la flèche, et une treizième se cache dans le bloc de navire. Ne les remplacez pas par des briques ordinaires : la grue basculerait.
+- **200 grammes au plus** en bout de flèche.
+
+Avant de tout acheter, montez un bogie sur son rail, puis l'étoile de poutres qui porte le fût : ce sont les deux points que le calcul juge le moins bien.
 
 ## À savoir avant d'acheter des pièces
 

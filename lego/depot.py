@@ -3,7 +3,7 @@ Les photos étudiées et les bibliothèques téléchargées n'y vont jamais."""
 import glob, os, re, shutil, sys
 from pieces import DON, RACINE
 S = os.path.join(RACINE, "out", "lego-nantes"); L = os.path.join(RACINE, "lego"); O = os.path.join(RACINE, "out", "lego")
-CODE = ["*.py", "GUIDE.md", "elephant/*.py", "tour/*.py"]                  # la grue s'ajoutera une fois finie
+CODE = ["*.py", "GUIDE.md", "elephant/*.py", "tour/*.py", "grue/*.py", "grue/GUIDE.md"]
 INTERDIT = re.compile(r"/Users/|[\w.-]+@[\w-]+\.(?:com|fr|org|net)\b|gh[pousr]_[A-Za-z0-9]{20}|sk-[A-Za-z0-9]{20}")
 
 
@@ -15,7 +15,7 @@ def depot():
     for g in CODE: [pose(f, "lego/" + os.path.relpath(f, L)) for f in glob.glob(os.path.join(L, g)) if not os.path.basename(f).startswith(".")]
     for f in ("README.md", "LICENSE", "SOURCES.md", "requirements.txt"): pose(os.path.join(L, f), f)
     open(os.path.join(S, ".gitignore"), "w").write("__pycache__/\n.DS_Store\n.venv/\ndata/\nout/\n")
-    for f, d in (("elephant.png", "images/elephant.png"), ("tour.png", "images/tour.png"), ("grue-apercu.png", "images/grue-apercu.png"), ("marche-elephant.gif", "images/marche.gif")):
+    for f, d in (("elephant.png", "images/elephant.png"), ("tour.png", "images/tour.png"), ("grue.png", "images/grue.png"), ("grue-tourne.gif", "images/grue-tourne.gif"), ("marche-elephant.gif", "images/marche.gif")):
         if os.path.exists(os.path.join(O, f)): pose(os.path.join(O, f), d)
     for m, e in (("notices", "*-notice.pdf"), ("inventaires", "*.csv"), ("3d", "*.ldr")): [pose(f, f"{m}/{os.path.basename(f)}") for f in glob.glob(os.path.join(O, e))]
     F = [f for f in glob.glob(S + "/**/*", recursive=True) if os.path.isfile(f)]; mal = [f for f in F if f.endswith((".py", ".md", ".txt", ".csv", ".ldr")) and INTERDIT.search(open(f, encoding="utf8").read()) and not f.endswith("depot.py")]

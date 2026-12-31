@@ -1,5 +1,5 @@
 """Notice de montage en PDF : une case par étape (pièces à prendre, image, note), puis l'inventaire illustré.
-Usage : notice.py tour | elephant   (options : --etapes n pour un essai court, --proc n)"""
+Usage : notice.py tour | elephant | grue   (options : --etapes n pour un essai court, --proc n)"""
 import collections, csv, hashlib, html, importlib, json, math, multiprocessing, os, re, subprocess, sys
 import numpy as np
 from PIL import Image
@@ -35,9 +35,21 @@ def dessous(m, s, vu=()):
     return {b for a in m.sur.get(s, []) if a not in vu for b in {a} | dessous(m, a, (*vu, s))}
 
 
+def range_ordre(m):
+    """Remet les sous-ensembles dans un ordre où tout ce qui sert d'appui vient avant."""
+    S = []
+    def pose(s, vu=()):
+        if s in S or s in vu: return
+        for b in m.sur.get(s, []): pose(b, (*vu, s))
+        S.append(s)
+    for q in m.P: pose(q.s)
+    m.P.sort(key=lambda q: (S.index(q.s), q.e)); return m
+
+
 def charge(quoi, phi):
     if quoi == "coeur": return importlib.import_module("coeur").coeur(phi)
     if quoi == "tour": return importlib.import_module("tour").tour()
+    if quoi == "grue": sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "grue")); a = importlib.import_module("assemble"); return range_ordre(a.construit(a.MODULES, 0., .6, .5))
     return importlib.import_module("assemble").construit(importlib.import_module("assemble").MODULES, phi)
 
 
@@ -95,12 +107,12 @@ def page(corps, pied, n): return f'<section class="p">{corps}<div class="pied"><
 def compose(quoi, m, R, d, T):
     """Assemble la notice : T (textes) contient titre, sous, accent, pages (HTML d'introduction), fin (HTML), couverture (image)."""
     P = []; pied = T["pied"]; e = html.escape; nb = len(m.P); add = lambda c: P.append(page(c, pied, len(P) + 1))
-    P.append(f'<section class="p" style="padding:0;background:{T["fond"]}"><img src="{T["couverture"]}" style="position:absolute;right:0;top:0;height:100%;width:78%;object-fit:contain;object-position:right center"><div style="position:absolute;left:14mm;top:18mm;width:100mm"><div style="font-size:9.5pt;letter-spacing:.12em;text-transform:uppercase;color:{T["accent"]};font-weight:700;margin-bottom:4mm">Nantes en briques</div><h1>{T["titre"]}</h1><p style="font-size:13pt;margin-top:5mm;color:#4b545b">{T["sous"]}</p></div><div style="position:absolute;left:14mm;bottom:14mm;font-size:11pt;line-height:1.6">{T["chiffres"].format(nb=f"{nb:,}".replace(",", " "), ref=len(m.inventaire()))}</div></section>')
+    P.append(f'<section class="p" style="padding:0;background:{T["fond"]}"><img src="{T["couverture"]}" style="position:absolute;right:0;top:0;height:100%;width:{T.get("largeur", "78%")};object-fit:contain;object-position:right center"><div style="position:absolute;left:14mm;top:18mm;width:100mm"><div style="font-size:9.5pt;letter-spacing:.12em;text-transform:uppercase;color:{T["accent"]};font-weight:700;margin-bottom:4mm">Nantes en briques</div><h1>{T["titre"]}</h1><p style="font-size:13pt;margin-top:5mm;color:#4b545b">{T["sous"]}</p></div><div style="position:absolute;left:14mm;bottom:14mm;font-size:11pt;line-height:1.6">{T["chiffres"].format(nb=f"{nb:,}".replace(",", " "), ref=len(m.inventaire()))}</div></section>')
     for t in T["pages"]: add(t)
     ordre = list(dict.fromkeys(q.s for q in m.P)); L = [(s, m.titres.get(s, s), sum(q.s == s for q in m.P), len({q.e for q in m.P if q.s == s})) for s in ordre]
     for k in range(0, len(L), 16): add(f'<h2>{"Les sous-ensembles, dans l’ordre du montage" if not k else "Les sous-ensembles (suite)"}</h2><div class="s">' + "".join(f'<div><img src="{s}_fini.jpg"><b>{k + n + 1}. {e(t)}</b><br>{q} pièces, {c} étape{"s" if c > 1 else ""}</div>' for n, (s, t, q, c) in enumerate(L[k:k + 16])) + "</div>")
     for n, (s, t, q, c) in enumerate(L):
-        E = R[s]; ou = [m.titres.get(b, b) for b in m.sur.get(s, [])]; cases = []; prec = tuple(E[0][2]) if E else None
+        E = R[s]; ou = [m.titres.get(b, b) for b in m.sur.get(s, [])]; ou = ou if len(", ".join(ou)) < 95 else ["numéros " + ", ".join(str(x) for x in sorted(ordre.index(b) + 1 for b in m.sur[s]))]; cases = []; prec = tuple(E[0][2]) if E else None
         for j, (et, f, vue, zoom, _) in enumerate(E):
             inv = collections.Counter((x.p, x.c) for x in m.P if x.s == s and x.e == et); note = m.notes.get((s, et), ""); pcs = "".join(f'<div><img src="{os.path.basename(vignette(p, k, d))}">{v}x{" " + longueur(p) if longueur(p) else ""}</div>' for (p, k), v in sorted(inv.items(), key=lambda a: a[0])); tour = "Tournez le modèle" if tuple(vue) != prec else ""; prec = tuple(vue)
             cases.append(f'<div class="e"><img class="v" src="{f}"><div class="l{" n3" if len(inv) > 12 else " n2" if len(inv) > 6 else ""}">{pcs}</div>' + (f'<div class="r">{tour}</div>' if tour else "") + (f'<div class="t">{e(note)}</div>' if note else "") + f'<div class="n">{j + 1}</div></div>')

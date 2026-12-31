@@ -80,4 +80,7 @@ def tour(m, d):
     return dict(titre="La tour LU", sous="L'enseigne du biscuit nantais", accent="#2f6f95", fond="#eaf1f4", couverture="couverture.png", chiffres="{nb} pièces, {ref} références<br>" + f"{t[2]:.0f} cm de haut<br>environ 1/100", pages=P, fin=fin, pied="La tour LU · modèle non officiel · notice 1.0", fichier="tour-lu-notice.pdf")
 
 
-TEXTES = dict(elephant=elephant, coeur=elephant, tour=tour)
+def grue(m, d): from textes_grue import grue as g; return g(m, d)
+
+
+TEXTES = dict(elephant=elephant, coeur=elephant, tour=tour, grue=grue)

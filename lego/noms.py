@@ -1,5 +1,22 @@
 """Noms français écrits à la main pour les pièces que la traduction automatique de notice.py rend mal."""
 NOMS = {l.split("|")[0].strip(): l.split("|")[1].strip() for l in """
+14720|Poutre 5 x 3 en H
+60484|Poutre 3 x 3 en T
+3167|Poutre 2 x 3 en C
+18654|Poutre 1 (rond percé)
+30663|Volant
+87544|Panneau 1 x 2 x 3 renforcé
+87620|Brique 2 x 2 à angle coupé
+99773|Triangle mince 5 x 3
+77107|Anneau Technic 11 x 11
+3045|Brique en pente 45 2 x 2 angle sortant
+3685|Brique en pente 75 2 x 2 x 3 angle sortant
+3684a|Brique en pente 75 2 x 2 x 3
+3665a|Pente inversée 45 2 x 1, sans anneau intérieur
+2449|Pente inversée 75 2 x 1 x 3
+32063|Poutre mince 6
+32065|Poutre mince 7
+2730|Brique Technic 1 x 10 à trous
 41823|Barrière ornée 3 x 3 x 2 en quart de rond
 30055|Barrière à barreaux 1 x 4 x 2
 30056|Barrière à barreaux 4 x 4 x 2 en quart de rond
@@ -130,4 +147,15 @@ NOMS = {l.split("|")[0].strip(): l.split("|")[1].strip() for l in """
 11609|Plaque ronde 1 x 1 en étoile
 18674|Plaque ronde 2 x 2 à un tenon central
 11212|Plaque 3 x 3
+78442|Quart de couronne dentée 6 x 6, 15 dents
+33299a|Poutre fine 3 à bossage et téton
+71709|Panneau Technic 3 x 7
+2391|Poutre 7 à trous alternés
+64782|Panneau Technic 5 x 11
+3660b|Pente inversée 45 2 x 2
+75535|Raccord de pions rond
+56902|Poulie 8 x 18
+73090b|Brique lestée 2 x 6 x 2
+42610|Jante 8 x 11 à gorge
+3747b|Pente inversée 33 3 x 2
 """.strip().splitlines()}
