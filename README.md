@@ -55,6 +55,6 @@ La première commande installe les bibliothèques, la deuxième contrôle un ens
 
 ## Sources et droits
 
-Voir [SOURCES.md](SOURCES.md). Le code est sous licence MIT.
+Le code de calcul est sous licence MIT. **Les modèles, les notices et les images sont réservés** : vous pouvez les télécharger et les construire pour vous, mais pas les vendre ni les republier sans accord écrit. Le détail est dans [LICENSE](LICENSE), et les sources dans [SOURCES.md](SOURCES.md).
 
 LEGO® est une marque du groupe LEGO, qui n'a ni commandé, ni autorisé, ni relu ces modèles. Ce projet d'amateur n'a pas non plus de lien avec Les Machines de l'île, la compagnie La Machine, la marque LU ou Le Lieu Unique.

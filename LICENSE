@@ -1,6 +1,11 @@
-MIT License
-
+Nantes en briques : licence en deux parties
 Copyright (c) 2026 alanent
+
+
+1. LE CODE DE CALCUL : LICENCE MIT
+
+Fichiers concernés : ceux du dossier lego/ qui posent, contrôlent et dessinent
+les pièces, sauf ceux de la partie 2.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +24,34 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+2. LES MODÈLES, LES NOTICES ET LES IMAGES : TOUS DROITS RÉSERVÉS
+
+Fichiers concernés : lego/elephant/, lego/tour/, lego/grue/, lego/textes.py,
+images/, notices/, inventaires/ et 3d/, présents ou à venir.
+
+Vous pouvez, gratuitement et pour votre usage personnel :
+- télécharger, lire et imprimer ces fichiers ;
+- construire les modèles, les modifier chez vous et montrer vos photos ;
+- partager l'adresse de ce dépôt.
+
+Il faut un accord écrit préalable pour :
+- vendre ces fichiers, des boîtes de pièces ou des modèles montés qui en sont
+  tirés ;
+- les republier ailleurs, même gratuitement, tels quels ou modifiés ;
+- les utiliser dans une activité commerciale.
+
+Ces fichiers sont fournis tels quels, sans garantie. Les modèles n'ont pas été
+montés avec de vraies pièces.
+
+
+3. CE QUE CETTE LICENCE NE DONNE PAS
+
+Elle ne donne aucun droit sur les œuvres et les marques représentées ou citées.
+Le Grand Éléphant est une création de François Delarozière et Pierre Orefice.
+LEGO et LU sont des marques de leurs propriétaires. Ce projet n'est lié à aucun
+d'eux.
+
+Les formes de pièces viennent de la bibliothèque LDraw et gardent leur propre
+licence (voir SOURCES.md).

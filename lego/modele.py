@@ -114,7 +114,7 @@ class Modele:
     def inventaire(self): return collections.Counter((q.p, q.c) for q in self.P)
     def ldraw(self, f, titre_=None):
         """Fichier .ldr en étapes, lisible par BrickLink Studio, LDCad ou LeoCAD."""
-        L = [f"0 {titre_ or self.nom}", f"0 Name: {os.path.basename(f)}", "0 Author: Notice Nantes", "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"]; K = {}
+        L = [f"0 {titre_ or self.nom}", f"0 Name: {os.path.basename(f)}", "0 Author: Notice Nantes", "0 // Tous droits réservés, usage personnel permis : voir LICENSE"]; K = {}
         for q in self.P: K.setdefault((q.s, q.e), []).append(q)
         ordre = list(dict.fromkeys(q.s for q in self.P))
         for s, e in sorted(K, key=lambda k: (ordre.index(k[0]), k[1])):
